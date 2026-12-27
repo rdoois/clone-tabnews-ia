@@ -7,13 +7,32 @@ body {
   font-family: sans-serif;
 }
 
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+main {
+  max-width: 40rem;
+  padding: 2rem;
   text-align: center;
-  text-transform: uppercase;
-  font-size: clamp(3rem, 12vw, 6rem);
-  font-weight: bold;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 10vw, 4.5rem);
+  line-height: 1.2;
+}
+
+p {
+  margin: 1.5rem 0;
+  font-size: 1.25rem;
+}
+
+/* Reserva a altura do total já carregado (número + legenda), para a página não
+   se deslocar quando ele substitui o texto de carregamento. */
+.total {
+  min-height: calc(3rem * 1.2 + 1.25rem * 1.5);
+}
+
+.total strong {
+  display: block;
+  font-size: 3rem;
   line-height: 1.2;
 }
