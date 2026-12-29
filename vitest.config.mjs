@@ -4,6 +4,10 @@ import { defineConfig } from "vitest/config";
 // carregadas aqui e repassadas ao servidor e aos testes.
 process.loadEnvFile(".env.development");
 
+// Os testes usam sempre o banco local, mesmo que exista uma DATABASE_URL no
+// ambiente ou em um .env.local. Vazia, ela é ignorada e o Next.js não a troca.
+process.env.DATABASE_URL = "";
+
 export default defineConfig({
   test: {
     include: ["tests/**/*.test.js"],

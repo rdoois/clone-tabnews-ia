@@ -35,6 +35,10 @@ O Postgres roda no Docker, configurado no `compose.yaml`, e aceita conexões em 
 
 O usuário, a senha e o nome do banco só valem na primeira vez que ele sobe. Para mudar depois, altere no próprio banco ou apague os dados com `docker compose down --volumes`.
 
+## Banco de dados na Vercel
+
+Quando a variável `DATABASE_URL` existe, ela é usada no lugar das `POSTGRES_*`, e a conexão exige SSL com certificado válido. Um `sslmode` na própria URL tem prioridade sobre esse padrão. Cadastre a variável nas configurações do projeto na Vercel, nunca em um arquivo do repositório. Os testes ignoram a `DATABASE_URL` e usam sempre o banco local.
+
 ## Hook de pre-commit
 
 O Husky roda o lint-staged antes de cada commit. Nos arquivos em stage, o ESLint (`--fix`) e o Prettier (`--write`) corrigem o que for possível e incluem a correção no commit. Se sobrar erro, o commit é cancelado e os arquivos voltam ao estado anterior.
