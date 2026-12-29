@@ -39,6 +39,16 @@ O usuário, a senha e o nome do banco só valem na primeira vez que ele sobe. Pa
 
 Quando a variável `DATABASE_URL` existe, ela é usada no lugar das `POSTGRES_*`, e a conexão exige SSL com certificado válido. Um `sslmode` na própria URL tem prioridade sobre esse padrão. Cadastre a variável nas configurações do projeto na Vercel, nunca em um arquivo do repositório. Os testes ignoram a `DATABASE_URL` e usam sempre o banco local.
 
+## Fluxo de trabalho no Git
+
+O projeto segue o [GitHub Flow](https://docs.github.com/pt/get-started/using-github/github-flow). Toda mudança entra na `main` por um pull request, nunca por commit direto.
+
+1. Atualize a `main` antes de criar a branch: `git switch main && git pull --ff-only`.
+2. Crie a branch a partir dela: `git switch -c nome-da-branch`.
+3. Faça os commits, envie a branch e abra o pull request para a `main`.
+4. Faça o merge só depois que todos os checks do CI passarem.
+5. Depois do merge, apague a branch local e a remota. O `gh pr merge --merge --delete-branch` faz o merge e apaga as duas.
+
 ## Hook de pre-commit
 
 O Husky roda o lint-staged antes de cada commit. Nos arquivos em stage, o ESLint (`--fix`) e o Prettier (`--write`) corrigem o que for possível e incluem a correção no commit. Se sobrar erro, o commit é cancelado e os arquivos voltam ao estado anterior.
