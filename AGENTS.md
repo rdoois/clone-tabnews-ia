@@ -32,6 +32,8 @@ A versão fica em `engines.node`, no `package.json`. O CI e a Vercel leem esse c
 
 Toda rota, seja página ou API, precisa de um teste E2E. O teste faz requisições HTTP ao servidor de verdade e usa o banco de verdade, sem mocks. Ao criar ou alterar uma rota, crie ou atualize o teste dela na mesma mudança.
 
+O ESLint bloqueia os métodos de mock do `vi` em `tests/`, e o Vitest reprova o teste que termina sem executar nenhum `expect`.
+
 Os testes ficam em `tests/`, e os da API seguem o caminho da rota: `/api/v1/status` é testada em `tests/api/v1/status.test.js`. O endereço do servidor vem de `inject("baseUrl")`.
 
 ## Banco de dados local
