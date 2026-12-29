@@ -18,3 +18,9 @@ Clone do [TabNews](https://tabnews.com.br), feito para o [curso.dev](https://cur
 - `npm run lint`: verifica o código com o ESLint
 - `npm run format`: formata os arquivos com o Prettier
 - `npm run format:check`: verifica a formatação sem alterar os arquivos
+
+## Hook de pre-commit
+
+O Husky roda o lint-staged antes de cada commit. Nos arquivos em stage, o ESLint (`--fix`) e o Prettier (`--write`) corrigem o que for possível e incluem a correção no commit. Se sobrar erro, o commit é cancelado e os arquivos voltam ao estado anterior.
+
+O `npm install` ativa o hook pelo script `prepare`. A configuração fica em `.husky/pre-commit` e na chave `lint-staged` do `package.json`.
