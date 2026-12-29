@@ -4,11 +4,16 @@ Clone do [TabNews](https://tabnews.com.br), feito para o [curso.dev](https://cur
 
 ## Stack
 
+- Node.js 26
 - Next.js 16 (App Router)
 - React 19
 - JavaScript, sem TypeScript
 - npm
 - PostgreSQL 19.0, com Docker Compose
+
+## Versão do Node.js
+
+A versão fica em `engines.node`, no `package.json`. O CI e a Vercel leem esse campo. O `.nvmrc` repete a versão para o nvm: dentro do projeto, `nvm install` e `nvm use` usam ela por padrão. Ao trocar de versão, altere os dois arquivos.
 
 ## Comandos
 
