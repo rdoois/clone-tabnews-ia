@@ -8,6 +8,7 @@ Clone do [TabNews](https://tabnews.com.br), feito para o [curso.dev](https://cur
 - React 19
 - JavaScript, sem TypeScript
 - npm
+- PostgreSQL 19.0, com Docker Compose
 
 ## Comandos
 
@@ -15,10 +16,24 @@ Clone do [TabNews](https://tabnews.com.br), feito para o [curso.dev](https://cur
 - `npm run dev`: sobe o servidor de desenvolvimento em `http://localhost:3000`
 - `npm run build`: gera o build de produção
 - `npm start`: serve o build de produção
-- `npm test`: gera o build, sobe o servidor em uma porta livre, roda os testes do Vitest e desliga o servidor
+- `npm run db:up`: sobe o banco local e espera ele aceitar conexões
+- `npm run db:down`: desliga o banco local e mantém os dados
+- `npm test`: sobe o banco local, gera o build, sobe o servidor em uma porta livre, roda os testes do Vitest e desliga o servidor (o banco continua ligado)
 - `npm run lint`: verifica o código com o ESLint
 - `npm run format`: formata os arquivos com o Prettier
 - `npm run format:check`: verifica a formatação sem alterar os arquivos
+
+## Testes
+
+Toda rota, seja página ou API, precisa de um teste E2E. O teste faz requisições HTTP ao servidor de verdade e usa o banco de verdade, sem mocks. Ao criar ou alterar uma rota, crie ou atualize o teste dela na mesma mudança.
+
+Os testes ficam em `tests/`, e os da API seguem o caminho da rota: `/api/v1/status` é testada em `tests/api/v1/status.test.js`. O endereço do servidor vem de `inject("baseUrl")`.
+
+## Banco de dados local
+
+O Postgres roda no Docker, configurado no `compose.yaml`, e aceita conexões em `localhost:5432`. As credenciais ficam no `.env.development`, que vai para o Git porque só vale para o banco local e o do CI. Nunca coloque nele credenciais de produção ou de serviços externos: os outros arquivos `.env*` são ignorados pelo Git e servem para isso.
+
+O usuário, a senha e o nome do banco só valem na primeira vez que ele sobe. Para mudar depois, altere no próprio banco ou apague os dados com `docker compose down --volumes`.
 
 ## Hook de pre-commit
 

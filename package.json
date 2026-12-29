@@ -5,7 +5,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "next build && vitest run",
+    "db:up": "docker compose up --detach --wait",
+    "db:down": "docker compose down",
+    "test": "npm run db:up && next build && vitest run",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -13,6 +15,7 @@
   },
   "dependencies": {
     "next": "16.2.12",
+    "pg": "8.23.1",
     "react": "19.3.1",
     "react-confetti": "6.4.0",
     "react-dom": "19.3.1"

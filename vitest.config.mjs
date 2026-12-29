@@ -1,5 +1,9 @@
 import { defineConfig } from "vitest/config";
 
+// O `next start` não lê este arquivo, então as credenciais do banco são
+// carregadas aqui e repassadas ao servidor e aos testes.
+process.loadEnvFile(".env.development");
+
 export default defineConfig({
   test: {
     include: ["tests/**/*.test.js"],
